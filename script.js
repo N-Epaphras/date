@@ -43,19 +43,23 @@ dateInput.min = localToday;
 // Confirm the selected date
 function confirmDate() {
 
-    const date = dateInput.value;
+    const date = document.getElementById("date").value;
     const time = document.getElementById("time").value;
-    const place = document.getElementById("place").value;
+
+    const placeSelect = document.getElementById("place");
+
+    // Get the currently selected location
+    const place = placeSelect.value;
 
     if (!date || !time || !place) {
-        alert("Please complete all the details ❤️");
+        alert("Please complete all the details ");
         return;
     }
 
     const selectedDate = new Date(date + "T" + time);
 
     if (selectedDate <= new Date()) {
-        alert("Please choose a future date and time ❤️");
+        alert("Please choose a future date and time ");
         return;
     }
 
@@ -75,7 +79,6 @@ function confirmDate() {
     celebrate();
 }
 
-
 // Countdown
 let countdownInterval;
 
@@ -91,7 +94,7 @@ function startCountdown(targetDate) {
         if (difference <= 0) {
 
             document.getElementById("countdown").innerHTML =
-                "<h2>Today is our special day! ❤️</h2>";
+                "<h2>Today is our special day! </h2>";
 
             clearInterval(countdownInterval);
             return;
