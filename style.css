@@ -1,0 +1,242 @@
+
+* {
+    margin: 0;
+    padding: 0;
+    box-sizing: border-box;
+}
+
+body {
+    font-family: Arial, sans-serif;
+    background: linear-gradient(135deg, #ffe0eb, #ffc2d8);
+    min-height: 100vh;
+    display: flex;
+    justify-content: center;
+    align-items: center;
+    padding: 20px;
+    overflow-x: hidden;
+}
+
+.container {
+    position: relative;
+    z-index: 2;
+    background: white;
+    width: 100%;
+    max-width: 450px;
+    padding: 35px 25px;
+    border-radius: 20px;
+    text-align: center;
+    box-shadow: 0 10px 35px rgba(0,0,0,0.12);
+}
+
+.screen {
+    display: none;
+}
+
+.screen.active {
+    display: block;
+    animation: appear 0.6s ease;
+}
+
+@keyframes appear {
+    from {
+        opacity: 0;
+        transform: translateY(20px);
+    }
+
+    to {
+        opacity: 1;
+        transform: translateY(0);
+    }
+}
+
+.envelope {
+    font-size: 90px;
+    cursor: pointer;
+    margin: 20px;
+    animation: bounce 1.5s infinite;
+}
+
+@keyframes bounce {
+    50% {
+        transform: translateY(-12px);
+    }
+}
+
+.heart {
+    font-size: 55px;
+    margin-bottom: 15px;
+    animation: pulse 1.5s infinite;
+}
+
+@keyframes pulse {
+    50% {
+        transform: scale(1.15);
+    }
+}
+
+h1 {
+    color: #d63384;
+    margin-bottom: 15px;
+}
+
+h2 {
+    color: #444;
+    margin: 25px 0;
+}
+
+p {
+    color: #666;
+    line-height: 1.6;
+    margin-bottom: 15px;
+}
+
+.buttons {
+    display: flex;
+    justify-content: center;
+    gap: 15px;
+    flex-wrap: wrap;
+}
+
+button {
+    background: #d63384;
+    color: white;
+    border: none;
+    padding: 14px 22px;
+    border-radius: 10px;
+    cursor: pointer;
+    font-size: 15px;
+    margin-top: 15px;
+    transition: 0.3s;
+}
+
+button:hover {
+    background: #ad2168;
+    transform: scale(1.04);
+}
+
+button.no {
+    background: #777;
+}
+
+label {
+    display: block;
+    text-align: left;
+    margin-top: 18px;
+    color: #444;
+    font-weight: bold;
+}
+
+input, select {
+    width: 100%;
+    padding: 13px;
+    margin-top: 8px;
+    border: 1px solid #ddd;
+    border-radius: 8px;
+    font-size: 15px;
+    background: white;
+}
+
+.music-btn {
+    position: fixed;
+    top: 15px;
+    right: 15px;
+    z-index: 5;
+    margin: 0;
+    border-radius: 25px;
+    font-size: 13px;
+}
+
+.details {
+    background: #fff0f5;
+    padding: 20px;
+    border-radius: 12px;
+    margin: 20px 0;
+}
+
+.details p {
+    color: #d63384;
+    font-weight: bold;
+}
+
+#countdown {
+    display: flex;
+    justify-content: center;
+    gap: 8px;
+    flex-wrap: wrap;
+    margin: 20px 0;
+}
+
+.time-box {
+    background: #fff0f5;
+    padding: 12px;
+    border-radius: 10px;
+    min-width: 65px;
+}
+
+.time-box strong {
+    display: block;
+    color: #d63384;
+    font-size: 22px;
+}
+
+.time-box small {
+    color: #777;
+}
+
+.special-message {
+    color: #d63384;
+    font-style: italic;
+    margin-top: 20px;
+}
+
+/* Floating hearts */
+
+.floating-heart {
+    position: fixed;
+    bottom: -30px;
+    color: #e75480;
+    font-size: 20px;
+    pointer-events: none;
+    animation: floatUp 6s linear forwards;
+    z-index: 1;
+}
+
+@keyframes floatUp {
+    to {
+        transform: translateY(-110vh) rotate(360deg);
+        opacity: 0;
+    }
+}
+
+/* Celebration hearts */
+
+.celebration {
+    position: fixed;
+    top: -30px;
+    font-size: 25px;
+    pointer-events: none;
+    z-index: 10;
+    animation: fall 3s linear forwards;
+}
+
+@keyframes fall {
+    to {
+        transform: translateY(110vh) rotate(720deg);
+        opacity: 0;
+    }
+}
+
+@media (max-width: 480px) {
+    .container {
+        padding: 30px 18px;
+    }
+
+    h1 {
+        font-size: 25px;
+    }
+
+    .music-btn {
+        font-size: 12px;
+        padding: 10px 14px;
+    }
+}

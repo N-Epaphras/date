@@ -1,0 +1,159 @@
+
+<!DOCTYPE html>
+<html lang="en">
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+
+    <title>A Special Invitation ❤️</title>
+
+    <link rel="stylesheet" href="style.css">
+</head>
+
+<body>
+
+<!-- Floating hearts -->
+<div id="hearts"></div>
+
+<!-- Music -->
+<audio id="backgroundMusic" loop>
+    <source src="music.mp3" type="audio/mpeg">
+</audio>
+
+<button id="musicButton" class="music-btn"
+        onclick="toggleMusic()">🎵 Play Music</button>
+
+<div class="container">
+
+    <!-- Envelope screen -->
+    <section id="envelopePage" class="screen active">
+
+        <div class="envelope" onclick="openInvitation()">
+            💌
+        </div>
+
+        <h1>You Have a Special Invitation!</h1>
+
+        <p>I has something special to ask you.</p>
+
+        <button onclick="openInvitation()">
+            Open Invitation 
+        </button>
+
+    </section>
+
+
+    <!-- Main question -->
+    <section id="welcome" class="screen">
+
+        <div class="heart">❤️</div>
+
+        <h1>Hey, Beautiful!</h1>
+
+        <p>I have a little question for you...</p>
+
+        <h2>Would you go on a date with me?</h2>
+
+        <div class="buttons">
+
+            <button onclick="sayYes()">
+                YES 
+            </button>
+
+            <button class="no" onclick="sayNo()">
+                NO
+            </button>
+
+        </div>
+
+    </section>
+
+
+    <!-- Date selection -->
+    <section id="datePage" class="screen">
+
+        <div class="heart">🥰</div>
+
+        <h1>Yaaay!</h1>
+
+        <p>Let's plan our special day.</p>
+
+        <label>Choose a date:</label>
+        <input type="date" id="date">
+
+        <label>Choose a time:</label>
+        <input type="time" id="time">
+
+        <label>Where should we meet?</label>
+
+        <select id="place">
+            <option value="">Choose a place</option>
+            <option value="Coffee shop">ice cream shop</option>
+            <option value="Restaurant">Restaurant </option>
+            <option value="Park">beach </option>
+            <option value="Anywhere you prefer">Anywhere you prefer </option>
+        </select>
+
+        <button onclick="confirmDate()">
+            Confirm Our Date ❤️
+        </button>
+
+    </section>
+
+
+    <!-- Final confirmation -->
+    <section id="finalPage" class="screen">
+
+        <div class="heart">💖</div>
+
+        <h1>It's a Date!</h1>
+
+        <p>I'm looking forward to our special day!</p>
+
+        <div class="details">
+
+            <p id="finalDate"></p>
+            <p id="finalTime"></p>
+            <p id="finalPlace"></p>
+
+        </div>
+
+        <h2>Countdown to our date ⏳</h2>
+
+        <div id="countdown">
+            <span>Waiting for your date...</span>
+        </div>
+
+        <p class="special-message">
+            Get ready for a beautiful time together! ❤️
+        </p>
+
+        <button onclick="shareOnWhatsApp()">
+            Share Confirmation on WhatsApp 💬
+        </button>
+
+    </section>
+
+
+    <!-- No response -->
+    <section id="noPage" class="screen">
+
+        <div class="heart">❤️</div>
+
+        <h1>That's Okay!</h1>
+
+        <p>Thank you for being honest.
+        The invitation remains open if you ever change your mind.</p>
+
+        <button onclick="showPage('welcome')">
+            Back
+        </button>
+
+    </section>
+
+</div>
+
+<script src="script.js"></script>
+
+</body>
+</html>
